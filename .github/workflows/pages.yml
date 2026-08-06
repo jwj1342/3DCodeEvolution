@@ -1,0 +1,35 @@
+# 每次 push 到 master 且 demo/web/ 有变动时，自动把静态 demo 发布到 GitHub Pages
+# 线上入口：https://jwj1342.github.io/3DCodeEvolution/
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "demo/web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo/web
+      - id: deployment
+        uses: actions/deploy-pages@v4
