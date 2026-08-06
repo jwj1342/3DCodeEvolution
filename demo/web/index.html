@@ -2,6 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TAC-Graph 概念演示</title>
 <link rel="stylesheet" href="style.css">
 <script src="vendor/cytoscape.min.js"></script>
@@ -9,31 +10,44 @@
 <body>
 
 <header>
-  <h1>TAC-Graph <span class="sub">演进历史 (X) × Agent 轨迹 (Y) × 代码结构 (Z) 的统一表征</span></h1>
-  <nav id="tabs">
-    <button data-tab="evolution" class="active">① 全景演化</button>
-    <button data-tab="compare">② 任务对比：Baseline vs TAC-Graph</button>
-    <button data-tab="outlook">③ 展望与边界</button>
-  </nav>
+  <div class="brand-row">
+    <h1>TAC-Graph 概念演示</h1>
+    <span class="takeaway">把 commit 历史 (X)、Agent 动作 (Y)、代码结构 (Z)
+      组织成一张随时间生长的图，一条查询就能回答"这段代码为什么是这样"。</span>
+  </div>
+  <div class="nav-row">
+    <div class="axis-chips">
+      <span class="chip x"><i></i>X 演进历史</span>
+      <span class="chip y"><i></i>Y Agent 轨迹</span>
+      <span class="chip z"><i></i>Z 代码结构</span>
+    </div>
+    <nav id="acts">
+      <button data-act="1"><b>第一幕</b> 问题</button>
+      <button data-act="2"><b>第二幕</b> 表征</button>
+      <button data-act="3"><b>第三幕</b> 查询</button>
+      <button data-act="4"><b>第四幕</b> 展望</button>
+    </nav>
+  </div>
+  <div class="narration"><span class="tag">讲解</span><span id="narration-text">—</span></div>
 </header>
 
-<!-- ================= Tab 1：全景演化（第二幕） ================= -->
+<!-- ================= 第二幕：全景演化 ================= -->
 <main id="tab-evolution" class="tab active">
   <div class="pane-graph">
     <div id="cy-main"></div>
     <div class="legend">
-      <span><i class="dot file-hot"></i>文件（越红＝越近被改）</span>
-      <span><i class="dot commit"></i>commit</span>
-      <span><i class="line struct"></i>结构边 import (Z)</span>
-      <span><i class="line evo"></i>演进边 (X)</span>
-      <span><i class="dot flash"></i>轨迹扫过 (Y)</span>
+      <span><i class="dot file-hot"></i>文件（越亮橙＝越近被改）</span>
+      <span><i class="dot commit"></i>commit 里程碑</span>
+      <span><i class="line struct"></i>结构边 Z</span>
+      <span><i class="line evo"></i>演进边 X</span>
+      <span><i class="dot flash"></i>轨迹扫过 Y</span>
     </div>
     <div id="node-info" class="node-info hidden"></div>
   </div>
   <aside class="pane-side">
-    <h3>时间线</h3>
+    <h3>时间线 <span class="dim">commit＝天级里程碑，其间是秒级 agent 动作（RP §4.2 要调和的跨轴时间尺度错配）</span></h3>
     <div class="player">
-      <button id="ev-play">▶ 播放</button>
+      <button id="ev-play" class="primary">▶ 播放</button>
       <button id="ev-step">步进</button>
       <select id="ev-speed">
         <option value="30">整段 30s</option>
@@ -46,75 +60,103 @@
       <input id="ev-slider" type="range" min="0" max="1000" value="0">
     </div>
     <div id="ev-date" class="date-label">—</div>
-    <h3>事件流 <span class="dim">（commit＝里程碑，其间是秒级 agent 动作：粒度错配可视化）</span></h3>
+    <h3>事件流</h3>
     <div id="ev-feed" class="feed"></div>
   </aside>
 </main>
 
-<!-- ================= Tab 2：任务对比（第一、三幕） ================= -->
+<!-- ================= 第一、三幕：任务对比 ================= -->
 <main id="tab-compare" class="tab">
   <div class="task-banner">
     <b id="task-title">—</b><span id="task-issue" class="dim"></span>
     <span class="player inline">
-      <button id="cmp-play">▶ 播放</button>
+      <button id="cmp-play" class="primary">▶ 播放</button>
       <button id="cmp-reset">⟲ 重置</button>
+      <button id="cmp-jump" title="重置并直接跳到查询已返回的时刻">⚡ 跳到查询返回</button>
       <select id="cmp-speed">
         <option value="8">8×</option>
         <option value="16" selected>16×</option>
         <option value="32">32×</option>
       </select>
-      <label class="dim"><input type="checkbox" id="cmp-solo" checked> 第一幕模式（只放 Baseline）</label>
     </span>
   </div>
 
   <div class="columns">
     <section class="agent-pane baseline">
-      <h3>Baseline Agent <span class="dim">逐文件读快照</span></h3>
-      <div class="ctx-bar"><div id="bl-bar" class="fill"></div>
-        <span id="bl-pct" class="pct">0%</span></div>
-      <div class="ctx-cap dim">上下文窗口占用（200k）</div>
-      <div id="bl-feed" class="feed tall"></div>
+      <div class="pane-title"><h3>Baseline Agent</h3>
+        <span class="mode-chip">快照式：逐文件读入上下文</span></div>
+      <div class="ctx-wrap">
+        <div class="ctx-bar"><div id="bl-bar" class="fill"></div></div>
+        <div class="ctx-meta"><span>上下文预算占用</span>
+          <span><span id="bl-warn" class="warn-tag hidden">⚠ 接近预算　</span><span id="bl-pct" class="pct-num">0k</span></span></div>
+      </div>
+      <div id="bl-feed" class="feed"></div>
       <div id="bl-status" class="status"></div>
     </section>
 
     <section class="agent-pane tacgraph" id="tac-pane">
-      <h3>TAC-Graph Agent <span class="dim">图查询按需拉取</span></h3>
-      <div class="ctx-bar"><div id="tg-bar" class="fill green"></div>
-        <span id="tg-pct" class="pct">0%</span></div>
-      <div class="ctx-cap dim">上下文窗口占用（200k）</div>
-      <div id="tg-feed" class="feed tall"></div>
+      <div class="pane-title"><h3>TAC-Graph Agent</h3>
+        <span class="mode-chip">查询式：图上按需拉取（RP §4.2 图查询 DSL）</span></div>
+      <div class="ctx-wrap">
+        <div class="ctx-bar"><div id="tg-bar" class="fill"></div></div>
+        <div class="ctx-meta"><span>上下文预算占用</span>
+          <span><span id="tg-warn" class="warn-tag hidden">⚠ 接近预算　</span><span id="tg-pct" class="pct-num">0k</span></span></div>
+      </div>
+      <div id="tg-feed" class="feed"></div>
       <div id="tg-status" class="status"></div>
     </section>
 
-    <section class="query-pane">
-      <h3>图查询面板 <span class="dim">（返回为预构造，Wizard-of-Oz）</span></h3>
-      <div id="q-dsl" class="dsl dim">等待 Agent 发出查询 …</div>
+    <section class="query-pane" id="query-pane">
+      <div class="pane-title"><h3>图查询面板</h3>
+        <span class="mode-chip">返回为预构造（Wizard-of-Oz）</span></div>
+      <div id="q-dsl" class="dsl">等待 Agent 发出查询 …</div>
       <div id="q-result"></div>
       <div id="cy-mini"></div>
     </section>
   </div>
 </main>
 
-<!-- ================= Tab 3：展望（第四幕） ================= -->
+<!-- ================= 第四幕：展望 ================= -->
 <main id="tab-outlook" class="tab">
   <div class="outlook">
-    <h2>从 demo 到研究计划（RP.md）</h2>
-    <div class="cards">
-      <div class="card"><b>命题一 · 机制</b><p>向失效案例注入相关演进/轨迹信息可翻转失败，注入无关历史则不能。<br><span class="dim">→ WP1 翻转实验（本 demo 第三幕即其单例示意）</span></p></div>
-      <div class="card"><b>命题二 · 增益</b><p>token 预算对齐下，Z+X+Y 稳定优于最强 Z-only 检索基线。<br><span class="dim">→ WP2 逐轴消融（本 demo 的图构建管线是其雏形）</span></p></div>
-      <div class="card"><b>命题三 · 粒度甜点</b><p>commit 粒度与 Agent 表现呈倒 U 形，存在跨模型稳定的最优区间。<br><span class="dim">→ WP1 粒度重放（时间线上"里程碑 vs 秒级事件"即粒度错配）</span></p></div>
+    <h2>论证链条（对应 RP 图 1）</h2>
+    <div class="argchain">
+      <div class="node"><b>现象</b>Agent 解决率随仓库规模与跨文件度显著下降</div>
+      <div class="arrow">→</div>
+      <div class="node hyp"><b>核心假设</b>主因是缺失"演进 + 轨迹"上下文，而非快照的容量与组织</div>
+      <div class="arrow">→</div>
+      <div class="node"><b>三个命题</b>机制（翻转）· 增益（消融）· 粒度甜点（倒 U）</div>
+      <div class="arrow">→</div>
+      <div class="node"><b>WP1–WP3</b>实证刻画 → 表征与消融 → 查询接口与下游任务</div>
     </div>
-    <h2>诚实边界：本 demo 中什么是真实的、什么是构造的</h2>
+
+    <h2>demo 与 RP 的对应</h2>
+    <div class="cards">
+      <div class="card"><b>命题一 · 机制</b><br>向失效案例注入相关演进/轨迹信息可翻转失败，且注入无关历史的对照组翻转率显著更低。
+        <span class="maps">→ <em>第三幕</em>示意处理组直觉：失效所缺的恰是演进/轨迹上下文；严格的翻转实验（同一 Agent、其余条件不变、设无关历史对照）是 WP1 的工作</span></div>
+      <div class="card"><b>命题二 · 增益</b><br>token 预算对齐下，Z+X+Y 稳定优于最强 Z-only 检索基线。
+        <span class="maps">→ 两侧<em>预算占用条</em>展示同一 40k 预算下的消耗差异（效率直觉）；WP2 的比较更严格：各条件注入等量 token 并设乱序历史安慰剂。本 demo 的图构建管线是 WP2 雏形</span></div>
+      <div class="card"><b>命题三 · 粒度甜点</b><br>commit 与轨迹的粒度同 Agent 表现呈倒 U 形，最优区间在不同模型家族间保持稳定。
+        <span class="maps">→ demo 未直接示意倒 U 关系；<em>第二幕时间线</em>可视化的是相邻问题：三轴时间尺度错配（RP §4.2），粒度甜点由 WP1 粒度重放实验回答</span></div>
+    </div>
+
+    <h2>诚实边界：什么是真实的、什么是构造的</h2>
     <table>
       <tr><th>成分</th><th>状态</th></tr>
       <tr><td>玩具仓库的 git 历史（22 commits，代码全部可编译）</td><td class="real">真实（脚本化演化生成）</td></tr>
-      <tr><td>结构边（import 关系，AST 解析）与演进边（git log）</td><td class="real">真实（管线自动构建）</td></tr>
-      <tr><td>每个 commit 的开发轨迹</td><td class="mid">合成（按固定规则从变更生成，可替换为真实录制）</td></tr>
-      <tr><td>第三幕的两条任务轨迹</td><td class="mid">脚本构造（Baseline 弯路复刻了历史上 c07 的真实弯路）</td></tr>
+      <tr><td>结构边（AST import 解析）与演进边（git log）</td><td class="real">真实（管线自动构建）</td></tr>
+      <tr><td>每个 commit 的开发轨迹</td><td class="mid">合成（按固定规则生成，schema 兼容真实录制）；轨迹以事件流与节点闪烁呈现，尚未作为轨迹边/事件节点入图（入图属 WP2）</td></tr>
+      <tr><td>图节点粒度</td><td class="mid">仅文件级实体 + commit 节点；RP §4.1 定义的函数/符号级实体、历史版本与轨迹事件节点属 WP2 实现范围</td></tr>
+      <tr><td>第三幕的两条任务轨迹</td><td class="mid">脚本构造（Baseline 的弯路复刻了历史上 c07 的真实弯路）</td></tr>
       <tr><td>查询 DSL 的解析与返回</td><td class="woz">Wizard-of-Oz 预置（真实引擎是 WP3 的工作）</td></tr>
     </table>
   </div>
 </main>
+
+<footer>
+  <span>TAC-Graph · 研究提案见仓库 <a href="https://github.com/jwj1342/3DCodeEvolution" target="_blank">RP.md</a></span>
+  <span>玩具仓库：CatDog Classifier，22 commits，由 <code>demo/corpus/story.py</code> 剧本演化生成</span>
+</footer>
 
 <script src="app.js"></script>
 </body>

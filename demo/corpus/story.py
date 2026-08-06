@@ -510,7 +510,7 @@ TACGRAPH_EVENTS = [
     (0,   "think",  None,
      "NaN + fp16 + loss，先查 loss.py 的演进历史与既往尝试", 300),
     (16,  "query",  "loss.py",
-     "Query(Target=loss.py, History=Past_BugFixes, Agent_Trace=Failed_Attempts)",
+     "Query(Target=loss.py, History=Past_5_BugFixes, Agent_Trace=Failed_Attempts)",
      650, "q1"),
     (30,  "result", "loss.py",
      "结构化返回：c06 引入 smoothing bug；c07 降 lr（失败尝试）；"
@@ -520,5 +520,5 @@ TACGRAPH_EVENTS = [
     (70,  "read",   "loss.py",  "只读 loss.py 的 focal_loss 函数（片段）", 800),
     (100, "write",  "loss.py",  "给 focal 分支的 log_probs 补上 clamp（沿用约定）", 950),
     (130, "exec",   "train.py", "python train.py  # 20 epoch 无 NaN，acc 持平", 1800),
-    (160, "done",   None,       "成功：一条查询替代十次读文件，改对了分支", 0),
+    (160, "done",   None,       "成功：一条查询替代对侧十余次读文件与 grep，改对了分支", 0),
 ]
