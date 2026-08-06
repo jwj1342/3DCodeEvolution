@@ -1,0 +1,152 @@
+:root {
+  --bg: #10141a; --panel: #171d26; --panel2: #1e2632; --line: #2b3646;
+  --fg: #dce3ec; --dim: #7d8ba0;
+  --accent: #4ea1ff; --orange: #ff9b45; --red: #ff5d5d;
+  --green: #43d17e; --purple: #b07cff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.55 "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+header {
+  padding: 10px 18px 0; border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+h1 { font-size: 18px; margin: 0 0 8px; }
+h1 .sub { font-size: 13px; color: var(--dim); font-weight: normal; margin-left: 10px; }
+h3 { font-size: 13px; margin: 10px 0 6px; color: var(--accent); }
+h3 .dim, .dim { color: var(--dim); font-weight: normal; font-size: 12px; }
+
+#tabs button {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--dim); padding: 8px 14px; font-size: 14px; cursor: pointer;
+}
+#tabs button.active { color: var(--fg); border-bottom-color: var(--accent); }
+
+.tab { display: none; }
+.tab.active { display: flex; }
+#tab-evolution { height: calc(100vh - 92px); }
+#tab-compare { flex-direction: column; height: calc(100vh - 92px); }
+#tab-outlook { display: none; }
+#tab-outlook.active { display: block; }
+
+/* ---- Tab 1 ---- */
+.pane-graph { flex: 1; position: relative; }
+#cy-main { position: absolute; inset: 0; }
+.legend {
+  position: absolute; left: 12px; bottom: 10px; display: flex; gap: 14px;
+  font-size: 12px; color: var(--dim); background: rgba(23,29,38,.85);
+  padding: 6px 10px; border-radius: 6px;
+}
+.legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.legend .dot.file-hot { background: var(--orange); }
+.legend .dot.commit { background: #5f7391; border-radius: 2px; transform: rotate(45deg); }
+.legend .dot.flash { background: var(--green); }
+.legend .line { display: inline-block; width: 16px; height: 2px; margin: 0 4px 3px 0; }
+.legend .line.struct { background: #55647a; }
+.legend .line.evo { background: var(--orange); }
+
+.node-info {
+  position: absolute; right: 12px; top: 12px; max-width: 320px;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; font-size: 12px; white-space: pre-wrap;
+}
+.hidden { display: none; }
+
+.pane-side {
+  width: 380px; border-left: 1px solid var(--line); background: var(--panel);
+  padding: 4px 14px 14px; display: flex; flex-direction: column; overflow: hidden;
+}
+.player { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.player.inline { display: inline-flex; margin-left: 18px; }
+button, select {
+  background: var(--panel2); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 12px; font-size: 13px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+
+.track-wrap { position: relative; padding-top: 14px; }
+.ticks { position: absolute; top: 0; left: 0; right: 0; height: 12px; }
+.ticks i {
+  position: absolute; width: 6px; height: 6px; background: #5f7391;
+  transform: rotate(45deg); top: 3px; cursor: pointer;
+}
+.ticks i.passed { background: var(--orange); }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.date-label { font-size: 12px; color: var(--dim); margin: 2px 0 4px; }
+
+.feed {
+  flex: 1; overflow-y: auto; background: var(--panel2); border-radius: 8px;
+  padding: 8px 10px; font-size: 12px;
+}
+.feed .item { padding: 3px 0; border-bottom: 1px dashed #232d3b; }
+.feed .item.commit { color: var(--orange); font-weight: bold; }
+.feed .item .act { display: inline-block; min-width: 46px; color: var(--accent); }
+.feed .item.query-item { color: var(--purple); font-weight: bold; }
+.feed .item.fail { color: var(--red); }
+.feed .item.win { color: var(--green); }
+
+/* ---- Tab 2 ---- */
+.task-banner {
+  padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.task-banner #task-issue { margin-left: 10px; }
+.columns { flex: 1; display: flex; gap: 12px; padding: 12px 16px; overflow: hidden; }
+.agent-pane, .query-pane {
+  flex: 1; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 4px 14px 12px; display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.agent-pane.baseline h3 { color: var(--red); }
+.agent-pane.tacgraph h3 { color: var(--green); }
+.agent-pane.dimmed { opacity: .25; pointer-events: none; }
+
+.ctx-bar {
+  position: relative; height: 18px; background: var(--panel2);
+  border-radius: 9px; overflow: hidden; margin-top: 4px;
+}
+.ctx-bar .fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--red));
+  transition: width .25s;
+}
+.ctx-bar .fill.green { background: linear-gradient(90deg, #2e9dd8, var(--green)); }
+.ctx-bar .pct {
+  position: absolute; right: 8px; top: 0; font-size: 11px; line-height: 18px;
+}
+.ctx-cap { font-size: 11px; margin: 2px 0 6px; }
+.feed.tall { min-height: 0; }
+.status { font-size: 13px; padding-top: 8px; min-height: 24px; }
+.status.fail { color: var(--red); }
+.status.win { color: var(--green); }
+
+.query-pane .dsl {
+  font: 12px/1.5 ui-monospace, "SF Mono", Consolas, monospace;
+  background: var(--panel2); border-radius: 8px; padding: 8px 10px; margin-top: 4px;
+}
+.query-pane .dsl.fired { color: var(--purple); border: 1px solid var(--purple); }
+#q-result { overflow-y: auto; font-size: 12px; margin-top: 8px; }
+#q-result .sec { margin-bottom: 8px; }
+#q-result .sec b { color: var(--accent); }
+#q-result .row { padding: 2px 0 2px 8px; border-left: 2px solid var(--line); margin: 3px 0; }
+#q-result .row .role { color: var(--orange); margin-right: 6px; }
+#q-result .concl { color: var(--green); border-left: 2px solid var(--green); padding-left: 8px; }
+#cy-mini { height: 240px; margin-top: 8px; background: var(--panel2); border-radius: 8px; }
+
+/* ---- Tab 3 ---- */
+.outlook { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+.outlook h2 { font-size: 16px; color: var(--accent); margin-top: 28px; }
+.cards { display: flex; gap: 12px; }
+.card {
+  flex: 1; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px; font-size: 13px;
+}
+.card b { color: var(--orange); }
+.outlook table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.outlook th, .outlook td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
+.outlook th { background: var(--panel); }
+.real { color: var(--green); }
+.mid { color: var(--orange); }
+.woz { color: var(--purple); }

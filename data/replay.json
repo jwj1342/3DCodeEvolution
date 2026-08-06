@@ -1,0 +1,260 @@
+{
+ "task": {
+  "title": "任务：修复混合精度训练中 loss 再次出现 NaN 的问题",
+  "issue": "focal loss 上线后，fp16 训练到第 3 个 epoch loss 变为 NaN。",
+  "window": 40000
+ },
+ "baseline": [
+  {
+   "ts": 1765198440.0,
+   "t": 0,
+   "action": "think",
+   "target": null,
+   "detail": "先看项目结构，找和 loss/NaN 相关的代码",
+   "tokens": 300
+  },
+  {
+   "ts": 1765198458.0,
+   "t": 18,
+   "action": "read",
+   "target": "README.md",
+   "detail": "读 README 了解项目布局",
+   "tokens": 900
+  },
+  {
+   "ts": 1765198480.0,
+   "t": 40,
+   "action": "search",
+   "target": null,
+   "detail": "grep -rn 'nan' .  （无结果）",
+   "tokens": 400
+  },
+  {
+   "ts": 1765198506.0,
+   "t": 66,
+   "action": "search",
+   "target": null,
+   "detail": "grep -rn 'loss' . 命中 5 个文件",
+   "tokens": 700
+  },
+  {
+   "ts": 1765198532.0,
+   "t": 92,
+   "action": "read",
+   "target": "train.py",
+   "detail": "读 train.py 全文",
+   "tokens": 2600
+  },
+  {
+   "ts": 1765198590.0,
+   "t": 150,
+   "action": "read",
+   "target": "model.py",
+   "detail": "读 model.py 全文",
+   "tokens": 2200
+  },
+  {
+   "ts": 1765198648.0,
+   "t": 208,
+   "action": "read",
+   "target": "vit.py",
+   "detail": "读 vit.py 全文（怀疑 attention 溢出）",
+   "tokens": 2800
+  },
+  {
+   "ts": 1765198710.0,
+   "t": 270,
+   "action": "think",
+   "target": null,
+   "detail": "ViT + fp16，猜测是 lr 过大导致发散",
+   "tokens": 350
+  },
+  {
+   "ts": 1765198740.0,
+   "t": 300,
+   "action": "read",
+   "target": "config.py",
+   "detail": "读 config.py 看 lr",
+   "tokens": 600
+  },
+  {
+   "ts": 1765198770.0,
+   "t": 330,
+   "action": "write",
+   "target": "config.py",
+   "detail": "把 LR 从 1e-4 降到 3e-5（重演了 c07 的弯路）",
+   "tokens": 900
+  },
+  {
+   "ts": 1765198800.0,
+   "t": 360,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # epoch 3: loss=nan 依旧",
+   "tokens": 1800
+  },
+  {
+   "ts": 1765198860.0,
+   "t": 420,
+   "action": "think",
+   "target": null,
+   "detail": "降 lr 无效。重新读一遍 train 和 data",
+   "tokens": 350
+  },
+  {
+   "ts": 1765198887.0,
+   "t": 447,
+   "action": "read",
+   "target": "train.py",
+   "detail": "再读 train.py（第二次）",
+   "tokens": 2600
+  },
+  {
+   "ts": 1765198945.0,
+   "t": 505,
+   "action": "read",
+   "target": "data.py",
+   "detail": "读 data.py（怀疑脏数据）",
+   "tokens": 2100
+  },
+  {
+   "ts": 1765199000.0,
+   "t": 560,
+   "action": "search",
+   "target": null,
+   "detail": "grep -n 'float16\\|autocast' .",
+   "tokens": 500
+  },
+  {
+   "ts": 1765199030.0,
+   "t": 590,
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读 loss.py 全文",
+   "tokens": 2400
+  },
+  {
+   "ts": 1765199090.0,
+   "t": 650,
+   "action": "think",
+   "target": null,
+   "detail": "看到 clamp 注释，但不清楚为什么在这里、能不能动",
+   "tokens": 400
+  },
+  {
+   "ts": 1765199120.0,
+   "t": 680,
+   "action": "write",
+   "target": "train.py",
+   "detail": "在训练循环加 loss 的 isnan 跳过（掩盖症状）",
+   "tokens": 1100
+  },
+  {
+   "ts": 1765199156.0,
+   "t": 716,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # 不再崩溃但 acc 掉 9 个点",
+   "tokens": 1800
+  },
+  {
+   "ts": 1765199220.0,
+   "t": 780,
+   "action": "read",
+   "target": "loss.py",
+   "detail": "再读 loss.py（第二次）",
+   "tokens": 2400
+  },
+  {
+   "ts": 1765199280.0,
+   "t": 840,
+   "action": "write",
+   "target": "loss.py",
+   "detail": "把 smoothed_ce 的 clamp 阈值改成 -50（改错分支）",
+   "tokens": 1000
+  },
+  {
+   "ts": 1765199316.0,
+   "t": 876,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # epoch 3: loss=nan",
+   "tokens": 1800
+  },
+  {
+   "ts": 1765199380.0,
+   "t": 940,
+   "action": "done",
+   "target": null,
+   "detail": "失败：NaN 未根治，还引入了 acc 回归",
+   "tokens": 0
+  }
+ ],
+ "tacgraph": [
+  {
+   "ts": 1765198440.0,
+   "t": 0,
+   "action": "think",
+   "target": null,
+   "detail": "NaN + fp16 + loss，先查 loss.py 的演进历史与既往尝试",
+   "tokens": 300
+  },
+  {
+   "ts": 1765198456.0,
+   "t": 16,
+   "action": "query",
+   "target": "loss.py",
+   "detail": "Query(Target=loss.py, History=Past_BugFixes, Agent_Trace=Failed_Attempts)",
+   "tokens": 650,
+   "query_id": "q1"
+  },
+  {
+   "ts": 1765198470.0,
+   "t": 30,
+   "action": "result",
+   "target": "loss.py",
+   "detail": "结构化返回：c06 引入 smoothing bug；c07 降 lr（失败尝试）；c08 clamp 修复并立约定；c15 新增 focal 分支未沿用 clamp",
+   "tokens": 1900
+  },
+  {
+   "ts": 1765198492.0,
+   "t": 52,
+   "action": "think",
+   "target": null,
+   "detail": "focal_loss 的 log_probs 没有 clamp，正是 c08 修过的同类问题",
+   "tokens": 350
+  },
+  {
+   "ts": 1765198510.0,
+   "t": 70,
+   "action": "read",
+   "target": "loss.py",
+   "detail": "只读 loss.py 的 focal_loss 函数（片段）",
+   "tokens": 800
+  },
+  {
+   "ts": 1765198540.0,
+   "t": 100,
+   "action": "write",
+   "target": "loss.py",
+   "detail": "给 focal 分支的 log_probs 补上 clamp（沿用约定）",
+   "tokens": 950
+  },
+  {
+   "ts": 1765198570.0,
+   "t": 130,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # 20 epoch 无 NaN，acc 持平",
+   "tokens": 1800
+  },
+  {
+   "ts": 1765198600.0,
+   "t": 160,
+   "action": "done",
+   "target": null,
+   "detail": "成功：一条查询替代十次读文件，改对了分支",
+   "tokens": 0
+  }
+ ]
+}

@@ -1,0 +1,1668 @@
+{
+ "meta": {
+  "repo": "toy-repo (CatDog Classifier)",
+  "commits": 22,
+  "files": 9,
+  "t_min": 1762168080.0,
+  "t_max": 1765112040
+ },
+ "nodes": [
+  {
+   "id": "file:README.md",
+   "type": "file",
+   "label": "README.md",
+   "born": 1762168320,
+   "died": null,
+   "mods": 2,
+   "loc": 12,
+   "last_mod": 1763655480
+  },
+  {
+   "id": "file:config.py",
+   "type": "file",
+   "label": "config.py",
+   "born": 1763223480,
+   "died": null,
+   "mods": 3,
+   "loc": 6,
+   "last_mod": 1764155520
+  },
+  {
+   "id": "file:data.py",
+   "type": "file",
+   "label": "data.py",
+   "born": 1762260840,
+   "died": null,
+   "mods": 3,
+   "loc": 27,
+   "last_mod": 1764840600
+  },
+  {
+   "id": "file:eval.py",
+   "type": "file",
+   "label": "eval.py",
+   "born": 1764599760,
+   "died": null,
+   "mods": 1,
+   "loc": 23,
+   "last_mod": 1764599760
+  },
+  {
+   "id": "file:loss.py",
+   "type": "file",
+   "label": "loss.py",
+   "born": 1762359480,
+   "died": null,
+   "mods": 6,
+   "loc": 38,
+   "last_mod": 1764248040
+  },
+  {
+   "id": "file:model.py",
+   "type": "file",
+   "label": "model.py",
+   "born": 1762353360,
+   "died": null,
+   "mods": 2,
+   "loc": 25,
+   "last_mod": 1763464320
+  },
+  {
+   "id": "file:requirements.txt",
+   "type": "file",
+   "label": "requirements.txt",
+   "born": 1765112040,
+   "died": null,
+   "mods": 1,
+   "loc": 2,
+   "last_mod": 1765112040
+  },
+  {
+   "id": "file:train.py",
+   "type": "file",
+   "label": "train.py",
+   "born": 1762421400,
+   "died": null,
+   "mods": 5,
+   "loc": 44,
+   "last_mod": 1765019520
+  },
+  {
+   "id": "file:vit.py",
+   "type": "file",
+   "label": "vit.py",
+   "born": 1763458200,
+   "died": null,
+   "mods": 1,
+   "loc": 23,
+   "last_mod": 1763458200
+  },
+  {
+   "id": "commit:5081172",
+   "type": "commit",
+   "label": "5081172",
+   "msg": "init: project skeleton and README",
+   "ts": 1762168320
+  },
+  {
+   "id": "commit:d89a7bd",
+   "type": "commit",
+   "label": "d89a7bd",
+   "msg": "feat(data): dataset loading pipeline",
+   "ts": 1762260840
+  },
+  {
+   "id": "commit:187539f",
+   "type": "commit",
+   "label": "187539f",
+   "msg": "feat(model): SimpleCNN baseline",
+   "ts": 1762353360
+  },
+  {
+   "id": "commit:a47ce98",
+   "type": "commit",
+   "label": "a47ce98",
+   "msg": "feat(loss): cross-entropy wrapper",
+   "ts": 1762359480
+  },
+  {
+   "id": "commit:0b68852",
+   "type": "commit",
+   "label": "0b68852",
+   "msg": "feat(train): basic training loop",
+   "ts": 1762421400
+  },
+  {
+   "id": "commit:81c60a1",
+   "type": "commit",
+   "label": "81c60a1",
+   "msg": "feat(loss): add label smoothing",
+   "ts": 1762859520
+  },
+  {
+   "id": "commit:d6c8592",
+   "type": "commit",
+   "label": "d6c8592",
+   "msg": "fix(train): lower lr, training diverges after smoothing",
+   "ts": 1762952040
+  },
+  {
+   "id": "commit:8a98a21",
+   "type": "commit",
+   "label": "8a98a21",
+   "msg": "fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)",
+   "ts": 1762958160
+  },
+  {
+   "id": "commit:43ff340",
+   "type": "commit",
+   "label": "43ff340",
+   "msg": "chore: introduce config.py",
+   "ts": 1763223480
+  },
+  {
+   "id": "commit:7b2c12a",
+   "type": "commit",
+   "label": "7b2c12a",
+   "msg": "feat(vit): minimal Vision Transformer backbone",
+   "ts": 1763458200
+  },
+  {
+   "id": "commit:58fedc7",
+   "type": "commit",
+   "label": "58fedc7",
+   "msg": "refactor(model): factory delegates to ViT backbone",
+   "ts": 1763464320
+  },
+  {
+   "id": "commit:2e73ea7",
+   "type": "commit",
+   "label": "2e73ea7",
+   "msg": "fix(train): ViT needs smaller lr and warmup",
+   "ts": 1763556840
+  },
+  {
+   "id": "commit:97d62d7",
+   "type": "commit",
+   "label": "97d62d7",
+   "msg": "feat(train): gradient clipping",
+   "ts": 1763649360
+  },
+  {
+   "id": "commit:61e3092",
+   "type": "commit",
+   "label": "61e3092",
+   "msg": "docs: update README for ViT backbone",
+   "ts": 1763655480
+  },
+  {
+   "id": "commit:5b6faeb",
+   "type": "commit",
+   "label": "5b6faeb",
+   "msg": "feat(loss): focal loss for class imbalance",
+   "ts": 1764063000
+  },
+  {
+   "id": "commit:c1ec6e1",
+   "type": "commit",
+   "label": "c1ec6e1",
+   "msg": "refactor(loss): unify loss interface via config",
+   "ts": 1764155520
+  },
+  {
+   "id": "commit:3bd60e7",
+   "type": "commit",
+   "label": "3bd60e7",
+   "msg": "fix(loss): focal gamma underflow in fp16",
+   "ts": 1764248040
+  },
+  {
+   "id": "commit:7acd781",
+   "type": "commit",
+   "label": "7acd781",
+   "msg": "feat(eval): evaluation script",
+   "ts": 1764599760
+  },
+  {
+   "id": "commit:f214840",
+   "type": "commit",
+   "label": "f214840",
+   "msg": "feat(data): training-time augmentation",
+   "ts": 1764778680
+  },
+  {
+   "id": "commit:74397b7",
+   "type": "commit",
+   "label": "74397b7",
+   "msg": "fix(data): val loader must not use train augmentation",
+   "ts": 1764840600
+  },
+  {
+   "id": "commit:fff9f45",
+   "type": "commit",
+   "label": "fff9f45",
+   "msg": "feat(train): checkpoint save and resume",
+   "ts": 1765019520
+  },
+  {
+   "id": "commit:5b92cfe",
+   "type": "commit",
+   "label": "5b92cfe",
+   "msg": "chore: pin requirements",
+   "ts": 1765112040
+  }
+ ],
+ "edges": [
+  {
+   "id": "evo:5081172:README.md",
+   "source": "commit:5081172",
+   "target": "file:README.md",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1762168320
+  },
+  {
+   "id": "evo:d89a7bd:data.py",
+   "source": "commit:d89a7bd",
+   "target": "file:data.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1762260840
+  },
+  {
+   "id": "evo:187539f:model.py",
+   "source": "commit:187539f",
+   "target": "file:model.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1762353360
+  },
+  {
+   "id": "evo:a47ce98:loss.py",
+   "source": "commit:a47ce98",
+   "target": "file:loss.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1762359480
+  },
+  {
+   "id": "evo:0b68852:train.py",
+   "source": "commit:0b68852",
+   "target": "file:train.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1762421400
+  },
+  {
+   "id": "evo:81c60a1:loss.py",
+   "source": "commit:81c60a1",
+   "target": "file:loss.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1762859520
+  },
+  {
+   "id": "evo:d6c8592:train.py",
+   "source": "commit:d6c8592",
+   "target": "file:train.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1762952040
+  },
+  {
+   "id": "evo:8a98a21:loss.py",
+   "source": "commit:8a98a21",
+   "target": "file:loss.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1762958160
+  },
+  {
+   "id": "evo:43ff340:config.py",
+   "source": "commit:43ff340",
+   "target": "file:config.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1763223480
+  },
+  {
+   "id": "evo:7b2c12a:vit.py",
+   "source": "commit:7b2c12a",
+   "target": "file:vit.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1763458200
+  },
+  {
+   "id": "evo:58fedc7:model.py",
+   "source": "commit:58fedc7",
+   "target": "file:model.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1763464320
+  },
+  {
+   "id": "evo:2e73ea7:config.py",
+   "source": "commit:2e73ea7",
+   "target": "file:config.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1763556840
+  },
+  {
+   "id": "evo:2e73ea7:train.py",
+   "source": "commit:2e73ea7",
+   "target": "file:train.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1763556840
+  },
+  {
+   "id": "evo:97d62d7:train.py",
+   "source": "commit:97d62d7",
+   "target": "file:train.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1763649360
+  },
+  {
+   "id": "evo:61e3092:README.md",
+   "source": "commit:61e3092",
+   "target": "file:README.md",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1763655480
+  },
+  {
+   "id": "evo:5b6faeb:loss.py",
+   "source": "commit:5b6faeb",
+   "target": "file:loss.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1764063000
+  },
+  {
+   "id": "evo:c1ec6e1:config.py",
+   "source": "commit:c1ec6e1",
+   "target": "file:config.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1764155520
+  },
+  {
+   "id": "evo:c1ec6e1:loss.py",
+   "source": "commit:c1ec6e1",
+   "target": "file:loss.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1764155520
+  },
+  {
+   "id": "evo:3bd60e7:loss.py",
+   "source": "commit:3bd60e7",
+   "target": "file:loss.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1764248040
+  },
+  {
+   "id": "evo:7acd781:eval.py",
+   "source": "commit:7acd781",
+   "target": "file:eval.py",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1764599760
+  },
+  {
+   "id": "evo:f214840:data.py",
+   "source": "commit:f214840",
+   "target": "file:data.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1764778680
+  },
+  {
+   "id": "evo:74397b7:data.py",
+   "source": "commit:74397b7",
+   "target": "file:data.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1764840600
+  },
+  {
+   "id": "evo:fff9f45:train.py",
+   "source": "commit:fff9f45",
+   "target": "file:train.py",
+   "type": "evolution",
+   "change": "M",
+   "ts": 1765019520
+  },
+  {
+   "id": "evo:5b92cfe:requirements.txt",
+   "source": "commit:5b92cfe",
+   "target": "file:requirements.txt",
+   "type": "evolution",
+   "change": "A",
+   "ts": 1765112040
+  },
+  {
+   "id": "str:eval.py->data.py",
+   "source": "file:eval.py",
+   "target": "file:data.py",
+   "type": "structure",
+   "born": 1764599760,
+   "died": null
+  },
+  {
+   "id": "str:eval.py->model.py",
+   "source": "file:eval.py",
+   "target": "file:model.py",
+   "type": "structure",
+   "born": 1764599760,
+   "died": null
+  },
+  {
+   "id": "str:loss.py->config.py",
+   "source": "file:loss.py",
+   "target": "file:config.py",
+   "type": "structure",
+   "born": 1764155520,
+   "died": null
+  },
+  {
+   "id": "str:model.py->vit.py",
+   "source": "file:model.py",
+   "target": "file:vit.py",
+   "type": "structure",
+   "born": 1763464320,
+   "died": null
+  },
+  {
+   "id": "str:train.py->config.py",
+   "source": "file:train.py",
+   "target": "file:config.py",
+   "type": "structure",
+   "born": 1763556840,
+   "died": null
+  },
+  {
+   "id": "str:train.py->data.py",
+   "source": "file:train.py",
+   "target": "file:data.py",
+   "type": "structure",
+   "born": 1762421400,
+   "died": null
+  },
+  {
+   "id": "str:train.py->loss.py",
+   "source": "file:train.py",
+   "target": "file:loss.py",
+   "type": "structure",
+   "born": 1762421400,
+   "died": null
+  },
+  {
+   "id": "str:train.py->model.py",
+   "source": "file:train.py",
+   "target": "file:model.py",
+   "type": "structure",
+   "born": 1762421400,
+   "died": null
+  }
+ ],
+ "commits": [
+  {
+   "sha": "5081172",
+   "ts": 1762168320,
+   "msg": "init: project skeleton and README"
+  },
+  {
+   "sha": "d89a7bd",
+   "ts": 1762260840,
+   "msg": "feat(data): dataset loading pipeline"
+  },
+  {
+   "sha": "187539f",
+   "ts": 1762353360,
+   "msg": "feat(model): SimpleCNN baseline"
+  },
+  {
+   "sha": "a47ce98",
+   "ts": 1762359480,
+   "msg": "feat(loss): cross-entropy wrapper"
+  },
+  {
+   "sha": "0b68852",
+   "ts": 1762421400,
+   "msg": "feat(train): basic training loop"
+  },
+  {
+   "sha": "81c60a1",
+   "ts": 1762859520,
+   "msg": "feat(loss): add label smoothing"
+  },
+  {
+   "sha": "d6c8592",
+   "ts": 1762952040,
+   "msg": "fix(train): lower lr, training diverges after smoothing"
+  },
+  {
+   "sha": "8a98a21",
+   "ts": 1762958160,
+   "msg": "fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)"
+  },
+  {
+   "sha": "43ff340",
+   "ts": 1763223480,
+   "msg": "chore: introduce config.py"
+  },
+  {
+   "sha": "7b2c12a",
+   "ts": 1763458200,
+   "msg": "feat(vit): minimal Vision Transformer backbone"
+  },
+  {
+   "sha": "58fedc7",
+   "ts": 1763464320,
+   "msg": "refactor(model): factory delegates to ViT backbone"
+  },
+  {
+   "sha": "2e73ea7",
+   "ts": 1763556840,
+   "msg": "fix(train): ViT needs smaller lr and warmup"
+  },
+  {
+   "sha": "97d62d7",
+   "ts": 1763649360,
+   "msg": "feat(train): gradient clipping"
+  },
+  {
+   "sha": "61e3092",
+   "ts": 1763655480,
+   "msg": "docs: update README for ViT backbone"
+  },
+  {
+   "sha": "5b6faeb",
+   "ts": 1764063000,
+   "msg": "feat(loss): focal loss for class imbalance"
+  },
+  {
+   "sha": "c1ec6e1",
+   "ts": 1764155520,
+   "msg": "refactor(loss): unify loss interface via config"
+  },
+  {
+   "sha": "3bd60e7",
+   "ts": 1764248040,
+   "msg": "fix(loss): focal gamma underflow in fp16"
+  },
+  {
+   "sha": "7acd781",
+   "ts": 1764599760,
+   "msg": "feat(eval): evaluation script"
+  },
+  {
+   "sha": "f214840",
+   "ts": 1764778680,
+   "msg": "feat(data): training-time augmentation"
+  },
+  {
+   "sha": "74397b7",
+   "ts": 1764840600,
+   "msg": "fix(data): val loader must not use train augmentation"
+  },
+  {
+   "sha": "fff9f45",
+   "ts": 1765019520,
+   "msg": "feat(train): checkpoint save and resume"
+  },
+  {
+   "sha": "5b92cfe",
+   "ts": 1765112040,
+   "msg": "chore: pin requirements"
+  }
+ ],
+ "timeline": [
+  {
+   "ts": 1762168080.0,
+   "kind": "traj",
+   "session": "session_01",
+   "commit": "5081172",
+   "action": "think",
+   "target": null,
+   "detail": "规划: init: project skeleton and README"
+  },
+  {
+   "ts": 1762168125.0,
+   "kind": "traj",
+   "session": "session_01",
+   "commit": "5081172",
+   "action": "read",
+   "target": "README.md",
+   "detail": "读取 README.md"
+  },
+  {
+   "ts": 1762168170.0,
+   "kind": "traj",
+   "session": "session_01",
+   "commit": "5081172",
+   "action": "write",
+   "target": "README.md",
+   "detail": "编辑 README.md"
+  },
+  {
+   "ts": 1762168215.0,
+   "kind": "traj",
+   "session": "session_01",
+   "commit": "5081172",
+   "action": "exec",
+   "target": "README.md",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762168320,
+   "kind": "commit",
+   "sha": "5081172",
+   "msg": "init: project skeleton and README"
+  },
+  {
+   "ts": 1762260600.0,
+   "kind": "traj",
+   "session": "session_02",
+   "commit": "d89a7bd",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(data): dataset loading pipeline"
+  },
+  {
+   "ts": 1762260645.0,
+   "kind": "traj",
+   "session": "session_02",
+   "commit": "d89a7bd",
+   "action": "read",
+   "target": "data.py",
+   "detail": "读取 data.py"
+  },
+  {
+   "ts": 1762260690.0,
+   "kind": "traj",
+   "session": "session_02",
+   "commit": "d89a7bd",
+   "action": "write",
+   "target": "data.py",
+   "detail": "编辑 data.py"
+  },
+  {
+   "ts": 1762260735.0,
+   "kind": "traj",
+   "session": "session_02",
+   "commit": "d89a7bd",
+   "action": "exec",
+   "target": "data.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762260840,
+   "kind": "commit",
+   "sha": "d89a7bd",
+   "msg": "feat(data): dataset loading pipeline"
+  },
+  {
+   "ts": 1762353120.0,
+   "kind": "traj",
+   "session": "session_03",
+   "commit": "187539f",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(model): SimpleCNN baseline"
+  },
+  {
+   "ts": 1762353165.0,
+   "kind": "traj",
+   "session": "session_03",
+   "commit": "187539f",
+   "action": "read",
+   "target": "model.py",
+   "detail": "读取 model.py"
+  },
+  {
+   "ts": 1762353210.0,
+   "kind": "traj",
+   "session": "session_03",
+   "commit": "187539f",
+   "action": "write",
+   "target": "model.py",
+   "detail": "编辑 model.py"
+  },
+  {
+   "ts": 1762353255.0,
+   "kind": "traj",
+   "session": "session_03",
+   "commit": "187539f",
+   "action": "exec",
+   "target": "model.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762353360,
+   "kind": "commit",
+   "sha": "187539f",
+   "msg": "feat(model): SimpleCNN baseline"
+  },
+  {
+   "ts": 1762359240.0,
+   "kind": "traj",
+   "session": "session_04",
+   "commit": "a47ce98",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(loss): cross-entropy wrapper"
+  },
+  {
+   "ts": 1762359285.0,
+   "kind": "traj",
+   "session": "session_04",
+   "commit": "a47ce98",
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1762359330.0,
+   "kind": "traj",
+   "session": "session_04",
+   "commit": "a47ce98",
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1762359375.0,
+   "kind": "traj",
+   "session": "session_04",
+   "commit": "a47ce98",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762359480,
+   "kind": "commit",
+   "sha": "a47ce98",
+   "msg": "feat(loss): cross-entropy wrapper"
+  },
+  {
+   "ts": 1762421160.0,
+   "kind": "traj",
+   "session": "session_05",
+   "commit": "0b68852",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(train): basic training loop"
+  },
+  {
+   "ts": 1762421205.0,
+   "kind": "traj",
+   "session": "session_05",
+   "commit": "0b68852",
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1762421250.0,
+   "kind": "traj",
+   "session": "session_05",
+   "commit": "0b68852",
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1762421295.0,
+   "kind": "traj",
+   "session": "session_05",
+   "commit": "0b68852",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762421400,
+   "kind": "commit",
+   "sha": "0b68852",
+   "msg": "feat(train): basic training loop"
+  },
+  {
+   "ts": 1762859280.0,
+   "kind": "traj",
+   "session": "session_06",
+   "commit": "81c60a1",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(loss): add label smoothing"
+  },
+  {
+   "ts": 1762859325.0,
+   "kind": "traj",
+   "session": "session_06",
+   "commit": "81c60a1",
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1762859370.0,
+   "kind": "traj",
+   "session": "session_06",
+   "commit": "81c60a1",
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1762859415.0,
+   "kind": "traj",
+   "session": "session_06",
+   "commit": "81c60a1",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762859520,
+   "kind": "commit",
+   "sha": "81c60a1",
+   "msg": "feat(loss): add label smoothing"
+  },
+  {
+   "ts": 1762951710.0,
+   "kind": "traj",
+   "session": "session_07",
+   "commit": "d6c8592",
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(train): lower lr, training diverges after smoothing"
+  },
+  {
+   "ts": 1762951755.0,
+   "kind": "traj",
+   "session": "session_07",
+   "commit": "d6c8592",
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1762951800.0,
+   "kind": "traj",
+   "session": "session_07",
+   "commit": "d6c8592",
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1762951845.0,
+   "kind": "traj",
+   "session": "session_07",
+   "commit": "d6c8592",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762951890.0,
+   "kind": "traj",
+   "session": "session_07",
+   "commit": "d6c8592",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # epoch 6: loss=nan"
+  },
+  {
+   "ts": 1762951935.0,
+   "kind": "traj",
+   "session": "session_07",
+   "commit": "d6c8592",
+   "action": "think",
+   "target": "train.py",
+   "detail": "loss 变 NaN，猜测是 lr 过大导致发散"
+  },
+  {
+   "ts": 1762952040,
+   "kind": "commit",
+   "sha": "d6c8592",
+   "msg": "fix(train): lower lr, training diverges after smoothing"
+  },
+  {
+   "ts": 1762957830.0,
+   "kind": "traj",
+   "session": "session_08",
+   "commit": "8a98a21",
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)"
+  },
+  {
+   "ts": 1762957875.0,
+   "kind": "traj",
+   "session": "session_08",
+   "commit": "8a98a21",
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1762957920.0,
+   "kind": "traj",
+   "session": "session_08",
+   "commit": "8a98a21",
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1762957965.0,
+   "kind": "traj",
+   "session": "session_08",
+   "commit": "8a98a21",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762958010.0,
+   "kind": "traj",
+   "session": "session_08",
+   "commit": "8a98a21",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest tests/ -k loss -q  # passed"
+  },
+  {
+   "ts": 1762958055.0,
+   "kind": "traj",
+   "session": "session_08",
+   "commit": "8a98a21",
+   "action": "think",
+   "target": "loss.py",
+   "detail": "根因是 log_softmax 在 fp16 出 -inf，与 lr 无关"
+  },
+  {
+   "ts": 1762958160,
+   "kind": "commit",
+   "sha": "8a98a21",
+   "msg": "fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)"
+  },
+  {
+   "ts": 1763223240.0,
+   "kind": "traj",
+   "session": "session_09",
+   "commit": "43ff340",
+   "action": "think",
+   "target": null,
+   "detail": "规划: chore: introduce config.py"
+  },
+  {
+   "ts": 1763223285.0,
+   "kind": "traj",
+   "session": "session_09",
+   "commit": "43ff340",
+   "action": "read",
+   "target": "config.py",
+   "detail": "读取 config.py"
+  },
+  {
+   "ts": 1763223330.0,
+   "kind": "traj",
+   "session": "session_09",
+   "commit": "43ff340",
+   "action": "write",
+   "target": "config.py",
+   "detail": "编辑 config.py"
+  },
+  {
+   "ts": 1763223375.0,
+   "kind": "traj",
+   "session": "session_09",
+   "commit": "43ff340",
+   "action": "exec",
+   "target": "config.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763223480,
+   "kind": "commit",
+   "sha": "43ff340",
+   "msg": "chore: introduce config.py"
+  },
+  {
+   "ts": 1763457960.0,
+   "kind": "traj",
+   "session": "session_10",
+   "commit": "7b2c12a",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(vit): minimal Vision Transformer backbone"
+  },
+  {
+   "ts": 1763458005.0,
+   "kind": "traj",
+   "session": "session_10",
+   "commit": "7b2c12a",
+   "action": "read",
+   "target": "vit.py",
+   "detail": "读取 vit.py"
+  },
+  {
+   "ts": 1763458050.0,
+   "kind": "traj",
+   "session": "session_10",
+   "commit": "7b2c12a",
+   "action": "write",
+   "target": "vit.py",
+   "detail": "编辑 vit.py"
+  },
+  {
+   "ts": 1763458095.0,
+   "kind": "traj",
+   "session": "session_10",
+   "commit": "7b2c12a",
+   "action": "exec",
+   "target": "vit.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763458200,
+   "kind": "commit",
+   "sha": "7b2c12a",
+   "msg": "feat(vit): minimal Vision Transformer backbone"
+  },
+  {
+   "ts": 1763464080.0,
+   "kind": "traj",
+   "session": "session_11",
+   "commit": "58fedc7",
+   "action": "think",
+   "target": null,
+   "detail": "规划: refactor(model): factory delegates to ViT backbone"
+  },
+  {
+   "ts": 1763464125.0,
+   "kind": "traj",
+   "session": "session_11",
+   "commit": "58fedc7",
+   "action": "read",
+   "target": "model.py",
+   "detail": "读取 model.py"
+  },
+  {
+   "ts": 1763464170.0,
+   "kind": "traj",
+   "session": "session_11",
+   "commit": "58fedc7",
+   "action": "write",
+   "target": "model.py",
+   "detail": "编辑 model.py"
+  },
+  {
+   "ts": 1763464215.0,
+   "kind": "traj",
+   "session": "session_11",
+   "commit": "58fedc7",
+   "action": "exec",
+   "target": "model.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763464320,
+   "kind": "commit",
+   "sha": "58fedc7",
+   "msg": "refactor(model): factory delegates to ViT backbone"
+  },
+  {
+   "ts": 1763556465.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(train): ViT needs smaller lr and warmup"
+  },
+  {
+   "ts": 1763556510.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1763556555.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "read",
+   "target": "config.py",
+   "detail": "读取 config.py"
+  },
+  {
+   "ts": 1763556600.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1763556645.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "write",
+   "target": "config.py",
+   "detail": "编辑 config.py"
+  },
+  {
+   "ts": 1763556690.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763556735.0,
+   "kind": "traj",
+   "session": "session_12",
+   "commit": "2e73ea7",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # loss 不降，怀疑 lr"
+  },
+  {
+   "ts": 1763556840,
+   "kind": "commit",
+   "sha": "2e73ea7",
+   "msg": "fix(train): ViT needs smaller lr and warmup"
+  },
+  {
+   "ts": 1763649120.0,
+   "kind": "traj",
+   "session": "session_13",
+   "commit": "97d62d7",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(train): gradient clipping"
+  },
+  {
+   "ts": 1763649165.0,
+   "kind": "traj",
+   "session": "session_13",
+   "commit": "97d62d7",
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1763649210.0,
+   "kind": "traj",
+   "session": "session_13",
+   "commit": "97d62d7",
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1763649255.0,
+   "kind": "traj",
+   "session": "session_13",
+   "commit": "97d62d7",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763649360,
+   "kind": "commit",
+   "sha": "97d62d7",
+   "msg": "feat(train): gradient clipping"
+  },
+  {
+   "ts": 1763655240.0,
+   "kind": "traj",
+   "session": "session_14",
+   "commit": "61e3092",
+   "action": "think",
+   "target": null,
+   "detail": "规划: docs: update README for ViT backbone"
+  },
+  {
+   "ts": 1763655285.0,
+   "kind": "traj",
+   "session": "session_14",
+   "commit": "61e3092",
+   "action": "read",
+   "target": "README.md",
+   "detail": "读取 README.md"
+  },
+  {
+   "ts": 1763655330.0,
+   "kind": "traj",
+   "session": "session_14",
+   "commit": "61e3092",
+   "action": "write",
+   "target": "README.md",
+   "detail": "编辑 README.md"
+  },
+  {
+   "ts": 1763655375.0,
+   "kind": "traj",
+   "session": "session_14",
+   "commit": "61e3092",
+   "action": "exec",
+   "target": "README.md",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763655480,
+   "kind": "commit",
+   "sha": "61e3092",
+   "msg": "docs: update README for ViT backbone"
+  },
+  {
+   "ts": 1764062760.0,
+   "kind": "traj",
+   "session": "session_15",
+   "commit": "5b6faeb",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(loss): focal loss for class imbalance"
+  },
+  {
+   "ts": 1764062805.0,
+   "kind": "traj",
+   "session": "session_15",
+   "commit": "5b6faeb",
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1764062850.0,
+   "kind": "traj",
+   "session": "session_15",
+   "commit": "5b6faeb",
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1764062895.0,
+   "kind": "traj",
+   "session": "session_15",
+   "commit": "5b6faeb",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764063000,
+   "kind": "commit",
+   "sha": "5b6faeb",
+   "msg": "feat(loss): focal loss for class imbalance"
+  },
+  {
+   "ts": 1764155190.0,
+   "kind": "traj",
+   "session": "session_16",
+   "commit": "c1ec6e1",
+   "action": "think",
+   "target": null,
+   "detail": "规划: refactor(loss): unify loss interface via config"
+  },
+  {
+   "ts": 1764155235.0,
+   "kind": "traj",
+   "session": "session_16",
+   "commit": "c1ec6e1",
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1764155280.0,
+   "kind": "traj",
+   "session": "session_16",
+   "commit": "c1ec6e1",
+   "action": "read",
+   "target": "config.py",
+   "detail": "读取 config.py"
+  },
+  {
+   "ts": 1764155325.0,
+   "kind": "traj",
+   "session": "session_16",
+   "commit": "c1ec6e1",
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1764155370.0,
+   "kind": "traj",
+   "session": "session_16",
+   "commit": "c1ec6e1",
+   "action": "write",
+   "target": "config.py",
+   "detail": "编辑 config.py"
+  },
+  {
+   "ts": 1764155415.0,
+   "kind": "traj",
+   "session": "session_16",
+   "commit": "c1ec6e1",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764155520,
+   "kind": "commit",
+   "sha": "c1ec6e1",
+   "msg": "refactor(loss): unify loss interface via config"
+  },
+  {
+   "ts": 1764247710.0,
+   "kind": "traj",
+   "session": "session_17",
+   "commit": "3bd60e7",
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(loss): focal gamma underflow in fp16"
+  },
+  {
+   "ts": 1764247755.0,
+   "kind": "traj",
+   "session": "session_17",
+   "commit": "3bd60e7",
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1764247800.0,
+   "kind": "traj",
+   "session": "session_17",
+   "commit": "3bd60e7",
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1764247845.0,
+   "kind": "traj",
+   "session": "session_17",
+   "commit": "3bd60e7",
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764247890.0,
+   "kind": "traj",
+   "session": "session_17",
+   "commit": "3bd60e7",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # focal loss 恒为 0"
+  },
+  {
+   "ts": 1764247935.0,
+   "kind": "traj",
+   "session": "session_17",
+   "commit": "3bd60e7",
+   "action": "think",
+   "target": "loss.py",
+   "detail": "(1-pt)**gamma 在 fp16 下下溢"
+  },
+  {
+   "ts": 1764248040,
+   "kind": "commit",
+   "sha": "3bd60e7",
+   "msg": "fix(loss): focal gamma underflow in fp16"
+  },
+  {
+   "ts": 1764599520.0,
+   "kind": "traj",
+   "session": "session_18",
+   "commit": "7acd781",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(eval): evaluation script"
+  },
+  {
+   "ts": 1764599565.0,
+   "kind": "traj",
+   "session": "session_18",
+   "commit": "7acd781",
+   "action": "read",
+   "target": "eval.py",
+   "detail": "读取 eval.py"
+  },
+  {
+   "ts": 1764599610.0,
+   "kind": "traj",
+   "session": "session_18",
+   "commit": "7acd781",
+   "action": "write",
+   "target": "eval.py",
+   "detail": "编辑 eval.py"
+  },
+  {
+   "ts": 1764599655.0,
+   "kind": "traj",
+   "session": "session_18",
+   "commit": "7acd781",
+   "action": "exec",
+   "target": "eval.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764599760,
+   "kind": "commit",
+   "sha": "7acd781",
+   "msg": "feat(eval): evaluation script"
+  },
+  {
+   "ts": 1764778440.0,
+   "kind": "traj",
+   "session": "session_19",
+   "commit": "f214840",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(data): training-time augmentation"
+  },
+  {
+   "ts": 1764778485.0,
+   "kind": "traj",
+   "session": "session_19",
+   "commit": "f214840",
+   "action": "read",
+   "target": "data.py",
+   "detail": "读取 data.py"
+  },
+  {
+   "ts": 1764778530.0,
+   "kind": "traj",
+   "session": "session_19",
+   "commit": "f214840",
+   "action": "write",
+   "target": "data.py",
+   "detail": "编辑 data.py"
+  },
+  {
+   "ts": 1764778575.0,
+   "kind": "traj",
+   "session": "session_19",
+   "commit": "f214840",
+   "action": "exec",
+   "target": "data.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764778680,
+   "kind": "commit",
+   "sha": "f214840",
+   "msg": "feat(data): training-time augmentation"
+  },
+  {
+   "ts": 1764840270.0,
+   "kind": "traj",
+   "session": "session_20",
+   "commit": "74397b7",
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(data): val loader must not use train augmentation"
+  },
+  {
+   "ts": 1764840315.0,
+   "kind": "traj",
+   "session": "session_20",
+   "commit": "74397b7",
+   "action": "read",
+   "target": "data.py",
+   "detail": "读取 data.py"
+  },
+  {
+   "ts": 1764840360.0,
+   "kind": "traj",
+   "session": "session_20",
+   "commit": "74397b7",
+   "action": "write",
+   "target": "data.py",
+   "detail": "编辑 data.py"
+  },
+  {
+   "ts": 1764840405.0,
+   "kind": "traj",
+   "session": "session_20",
+   "commit": "74397b7",
+   "action": "exec",
+   "target": "data.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764840450.0,
+   "kind": "traj",
+   "session": "session_20",
+   "commit": "74397b7",
+   "action": "exec",
+   "target": "eval.py",
+   "detail": "python eval.py  # val acc 掉了 7 个点"
+  },
+  {
+   "ts": 1764840495.0,
+   "kind": "traj",
+   "session": "session_20",
+   "commit": "74397b7",
+   "action": "think",
+   "target": "data.py",
+   "detail": "回归：val transforms 带了随机增强"
+  },
+  {
+   "ts": 1764840600,
+   "kind": "commit",
+   "sha": "74397b7",
+   "msg": "fix(data): val loader must not use train augmentation"
+  },
+  {
+   "ts": 1765019280.0,
+   "kind": "traj",
+   "session": "session_21",
+   "commit": "fff9f45",
+   "action": "think",
+   "target": null,
+   "detail": "规划: feat(train): checkpoint save and resume"
+  },
+  {
+   "ts": 1765019325.0,
+   "kind": "traj",
+   "session": "session_21",
+   "commit": "fff9f45",
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1765019370.0,
+   "kind": "traj",
+   "session": "session_21",
+   "commit": "fff9f45",
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1765019415.0,
+   "kind": "traj",
+   "session": "session_21",
+   "commit": "fff9f45",
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1765019520,
+   "kind": "commit",
+   "sha": "fff9f45",
+   "msg": "feat(train): checkpoint save and resume"
+  },
+  {
+   "ts": 1765111800.0,
+   "kind": "traj",
+   "session": "session_22",
+   "commit": "5b92cfe",
+   "action": "think",
+   "target": null,
+   "detail": "规划: chore: pin requirements"
+  },
+  {
+   "ts": 1765111845.0,
+   "kind": "traj",
+   "session": "session_22",
+   "commit": "5b92cfe",
+   "action": "read",
+   "target": "requirements.txt",
+   "detail": "读取 requirements.txt"
+  },
+  {
+   "ts": 1765111890.0,
+   "kind": "traj",
+   "session": "session_22",
+   "commit": "5b92cfe",
+   "action": "write",
+   "target": "requirements.txt",
+   "detail": "编辑 requirements.txt"
+  },
+  {
+   "ts": 1765111935.0,
+   "kind": "traj",
+   "session": "session_22",
+   "commit": "5b92cfe",
+   "action": "exec",
+   "target": "requirements.txt",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1765112040,
+   "kind": "commit",
+   "sha": "5b92cfe",
+   "msg": "chore: pin requirements"
+  }
+ ]
+}
