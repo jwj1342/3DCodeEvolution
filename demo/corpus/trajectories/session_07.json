@@ -1,0 +1,43 @@
+{
+ "session": "session_07",
+ "commit": "d6c8592",
+ "msg": "fix(train): lower lr, training diverges after smoothing",
+ "events": [
+  {
+   "ts": 1762951710.0,
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(train): lower lr, training diverges after smoothing"
+  },
+  {
+   "ts": 1762951755.0,
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1762951800.0,
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1762951845.0,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762951890.0,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # epoch 6: loss=nan"
+  },
+  {
+   "ts": 1762951935.0,
+   "action": "think",
+   "target": "train.py",
+   "detail": "loss 变 NaN，猜测是 lr 过大导致发散"
+  }
+ ]
+}

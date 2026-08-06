@@ -1,0 +1,178 @@
+[
+ {
+  "idx": 1,
+  "sha": "5081172",
+  "msg": "init: project skeleton and README",
+  "ts": 1762168320.0,
+  "note": "",
+  "session": "session_01"
+ },
+ {
+  "idx": 2,
+  "sha": "d89a7bd",
+  "msg": "feat(data): dataset loading pipeline",
+  "ts": 1762260840.0,
+  "note": "",
+  "session": "session_02"
+ },
+ {
+  "idx": 3,
+  "sha": "187539f",
+  "msg": "feat(model): SimpleCNN baseline",
+  "ts": 1762353360.0,
+  "note": "",
+  "session": "session_03"
+ },
+ {
+  "idx": 4,
+  "sha": "a47ce98",
+  "msg": "feat(loss): cross-entropy wrapper",
+  "ts": 1762359480.0,
+  "note": "",
+  "session": "session_04"
+ },
+ {
+  "idx": 5,
+  "sha": "0b68852",
+  "msg": "feat(train): basic training loop",
+  "ts": 1762421400.0,
+  "note": "",
+  "session": "session_05"
+ },
+ {
+  "idx": 6,
+  "sha": "81c60a1",
+  "msg": "feat(loss): add label smoothing",
+  "ts": 1762859520.0,
+  "note": "埋 bug：fp16 下 log_softmax 产生 -inf，loss 变 NaN",
+  "session": "session_06"
+ },
+ {
+  "idx": 7,
+  "sha": "d6c8592",
+  "msg": "fix(train): lower lr, training diverges after smoothing",
+  "ts": 1762952040.0,
+  "note": "错误的修复：把 NaN 归因为 lr，降 lr 并未根治",
+  "session": "session_07"
+ },
+ {
+  "idx": 8,
+  "sha": "8a98a21",
+  "msg": "fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)",
+  "ts": 1762958160.0,
+  "note": "正确修复：clamp 掉 -inf，留下 do-not-remove 历史约定",
+  "session": "session_08"
+ },
+ {
+  "idx": 9,
+  "sha": "43ff340",
+  "msg": "chore: introduce config.py",
+  "ts": 1763223480.0,
+  "note": "",
+  "session": "session_09"
+ },
+ {
+  "idx": 10,
+  "sha": "7b2c12a",
+  "msg": "feat(vit): minimal Vision Transformer backbone",
+  "ts": 1763458200.0,
+  "note": "里程碑：backbone 换 ViT",
+  "session": "session_10"
+ },
+ {
+  "idx": 11,
+  "sha": "58fedc7",
+  "msg": "refactor(model): factory delegates to ViT backbone",
+  "ts": 1763464320.0,
+  "note": "",
+  "session": "session_11"
+ },
+ {
+  "idx": 12,
+  "sha": "2e73ea7",
+  "msg": "fix(train): ViT needs smaller lr and warmup",
+  "ts": 1763556840.0,
+  "note": "",
+  "session": "session_12"
+ },
+ {
+  "idx": 13,
+  "sha": "97d62d7",
+  "msg": "feat(train): gradient clipping",
+  "ts": 1763649360.0,
+  "note": "",
+  "session": "session_13"
+ },
+ {
+  "idx": 14,
+  "sha": "61e3092",
+  "msg": "docs: update README for ViT backbone",
+  "ts": 1763655480.0,
+  "note": "",
+  "session": "session_14"
+ },
+ {
+  "idx": 15,
+  "sha": "5b6faeb",
+  "msg": "feat(loss): focal loss for class imbalance",
+  "ts": 1764063000.0,
+  "note": "里程碑：loss 重设计，保留 clamp 约定",
+  "session": "session_15"
+ },
+ {
+  "idx": 16,
+  "sha": "c1ec6e1",
+  "msg": "refactor(loss): unify loss interface via config",
+  "ts": 1764155520.0,
+  "note": "",
+  "session": "session_16"
+ },
+ {
+  "idx": 17,
+  "sha": "3bd60e7",
+  "msg": "fix(loss): focal gamma underflow in fp16",
+  "ts": 1764248040.0,
+  "note": "",
+  "session": "session_17"
+ },
+ {
+  "idx": 18,
+  "sha": "7acd781",
+  "msg": "feat(eval): evaluation script",
+  "ts": 1764599760.0,
+  "note": "",
+  "session": "session_18"
+ },
+ {
+  "idx": 19,
+  "sha": "f214840",
+  "msg": "feat(data): training-time augmentation",
+  "ts": 1764778680.0,
+  "note": "埋回归：val 集也被套了训练态增强",
+  "session": "session_19"
+ },
+ {
+  "idx": 20,
+  "sha": "74397b7",
+  "msg": "fix(data): val loader must not use train augmentation",
+  "ts": 1764840600.0,
+  "note": "",
+  "session": "session_20"
+ },
+ {
+  "idx": 21,
+  "sha": "fff9f45",
+  "msg": "feat(train): checkpoint save and resume",
+  "ts": 1765019520.0,
+  "note": "",
+  "session": "session_21"
+ },
+ {
+  "idx": 22,
+  "sha": "5b92cfe",
+  "msg": "chore: pin requirements",
+  "ts": 1765112040.0,
+  "note": "",
+  "session": "session_22"
+ }
+]

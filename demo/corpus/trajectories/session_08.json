@@ -1,0 +1,43 @@
+{
+ "session": "session_08",
+ "commit": "8a98a21",
+ "msg": "fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)",
+ "events": [
+  {
+   "ts": 1762957830.0,
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(loss): clamp log-probs, NaN under fp16 (incident 2025-11-12)"
+  },
+  {
+   "ts": 1762957875.0,
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1762957920.0,
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1762957965.0,
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1762958010.0,
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest tests/ -k loss -q  # passed"
+  },
+  {
+   "ts": 1762958055.0,
+   "action": "think",
+   "target": "loss.py",
+   "detail": "根因是 log_softmax 在 fp16 出 -inf，与 lr 无关"
+  }
+ ]
+}

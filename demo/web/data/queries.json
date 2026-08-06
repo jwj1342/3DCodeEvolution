@@ -1,0 +1,24 @@
+{
+  "_comment": "预构造的查询与返回（Wizard-of-Oz，见 DEMO.md §2.2）。commit 以 1-based 序号引用，前端经 graph.commits 解析为 sha。",
+  "q1": {
+    "dsl": "Query(Target=loss.py, History=Past_BugFixes, Agent_Trace=Failed_Attempts)",
+    "target": "file:loss.py",
+    "history": [
+      { "idx": 6,  "role": "引入",     "summary": "add label smoothing：log_softmax 无保护，fp16 下产生 -inf" },
+      { "idx": 7,  "role": "失败尝试", "summary": "降 lr 试图止住发散：未根治（且改错了文件，改的是 train.py）" },
+      { "idx": 8,  "role": "修复+约定", "summary": "clamp log-probs 根治 NaN，留下 do-not-remove 历史约定" },
+      { "idx": 15, "role": "新分支",   "summary": "新增 focal_loss 分支：其 log_probs 未沿用 clamp 约定" },
+      { "idx": 17, "role": "相邻修复", "summary": "focal gamma 在 fp16 下溢：同类数值问题，只修了 pt 未修 log_probs" }
+    ],
+    "agent_trace": [
+      { "session": "session_07", "summary": "既往轨迹：上次遇到 NaN 时把原因归为 lr，降 lr 后 NaN 依旧（失败尝试，勿重复）" }
+    ],
+    "structure": [
+      { "edge": "file:train.py -> file:loss.py", "summary": "train.py 是 loss.py 的唯一调用方" },
+      { "edge": "file:loss.py -> file:config.py", "summary": "loss 分支选择由 config.LOSS_KIND 控制，当前为 focal" }
+    ],
+    "conclusion": "高置信定位：loss.py::focal_loss 的 log_probs 缺少 c08 立下的 clamp 保护；与 lr、数据、模型结构无关。",
+    "highlight_files": ["file:loss.py", "file:train.py", "file:config.py"],
+    "highlight_commits": [6, 7, 8, 15, 17]
+  }
+}

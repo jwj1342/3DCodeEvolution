@@ -1,0 +1,49 @@
+{
+ "session": "session_12",
+ "commit": "2e73ea7",
+ "msg": "fix(train): ViT needs smaller lr and warmup",
+ "events": [
+  {
+   "ts": 1763556465.0,
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(train): ViT needs smaller lr and warmup"
+  },
+  {
+   "ts": 1763556510.0,
+   "action": "read",
+   "target": "train.py",
+   "detail": "读取 train.py"
+  },
+  {
+   "ts": 1763556555.0,
+   "action": "read",
+   "target": "config.py",
+   "detail": "读取 config.py"
+  },
+  {
+   "ts": 1763556600.0,
+   "action": "write",
+   "target": "train.py",
+   "detail": "编辑 train.py"
+  },
+  {
+   "ts": 1763556645.0,
+   "action": "write",
+   "target": "config.py",
+   "detail": "编辑 config.py"
+  },
+  {
+   "ts": 1763556690.0,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1763556735.0,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # loss 不降，怀疑 lr"
+  }
+ ]
+}

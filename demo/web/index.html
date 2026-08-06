@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>TAC-Graph 概念演示</title>
+<link rel="stylesheet" href="style.css">
+<script src="vendor/cytoscape.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>TAC-Graph <span class="sub">演进历史 (X) × Agent 轨迹 (Y) × 代码结构 (Z) 的统一表征</span></h1>
+  <nav id="tabs">
+    <button data-tab="evolution" class="active">① 全景演化</button>
+    <button data-tab="compare">② 任务对比：Baseline vs TAC-Graph</button>
+    <button data-tab="outlook">③ 展望与边界</button>
+  </nav>
+</header>
+
+<!-- ================= Tab 1：全景演化（第二幕） ================= -->
+<main id="tab-evolution" class="tab active">
+  <div class="pane-graph">
+    <div id="cy-main"></div>
+    <div class="legend">
+      <span><i class="dot file-hot"></i>文件（越红＝越近被改）</span>
+      <span><i class="dot commit"></i>commit</span>
+      <span><i class="line struct"></i>结构边 import (Z)</span>
+      <span><i class="line evo"></i>演进边 (X)</span>
+      <span><i class="dot flash"></i>轨迹扫过 (Y)</span>
+    </div>
+    <div id="node-info" class="node-info hidden"></div>
+  </div>
+  <aside class="pane-side">
+    <h3>时间线</h3>
+    <div class="player">
+      <button id="ev-play">▶ 播放</button>
+      <button id="ev-step">步进</button>
+      <select id="ev-speed">
+        <option value="30">整段 30s</option>
+        <option value="60" selected>整段 60s</option>
+        <option value="120">整段 120s</option>
+      </select>
+    </div>
+    <div class="track-wrap">
+      <div id="ev-ticks" class="ticks"></div>
+      <input id="ev-slider" type="range" min="0" max="1000" value="0">
+    </div>
+    <div id="ev-date" class="date-label">—</div>
+    <h3>事件流 <span class="dim">（commit＝里程碑，其间是秒级 agent 动作：粒度错配可视化）</span></h3>
+    <div id="ev-feed" class="feed"></div>
+  </aside>
+</main>
+
+<!-- ================= Tab 2：任务对比（第一、三幕） ================= -->
+<main id="tab-compare" class="tab">
+  <div class="task-banner">
+    <b id="task-title">—</b><span id="task-issue" class="dim"></span>
+    <span class="player inline">
+      <button id="cmp-play">▶ 播放</button>
+      <button id="cmp-reset">⟲ 重置</button>
+      <select id="cmp-speed">
+        <option value="8">8×</option>
+        <option value="16" selected>16×</option>
+        <option value="32">32×</option>
+      </select>
+      <label class="dim"><input type="checkbox" id="cmp-solo" checked> 第一幕模式（只放 Baseline）</label>
+    </span>
+  </div>
+
+  <div class="columns">
+    <section class="agent-pane baseline">
+      <h3>Baseline Agent <span class="dim">逐文件读快照</span></h3>
+      <div class="ctx-bar"><div id="bl-bar" class="fill"></div>
+        <span id="bl-pct" class="pct">0%</span></div>
+      <div class="ctx-cap dim">上下文窗口占用（200k）</div>
+      <div id="bl-feed" class="feed tall"></div>
+      <div id="bl-status" class="status"></div>
+    </section>
+
+    <section class="agent-pane tacgraph" id="tac-pane">
+      <h3>TAC-Graph Agent <span class="dim">图查询按需拉取</span></h3>
+      <div class="ctx-bar"><div id="tg-bar" class="fill green"></div>
+        <span id="tg-pct" class="pct">0%</span></div>
+      <div class="ctx-cap dim">上下文窗口占用（200k）</div>
+      <div id="tg-feed" class="feed tall"></div>
+      <div id="tg-status" class="status"></div>
+    </section>
+
+    <section class="query-pane">
+      <h3>图查询面板 <span class="dim">（返回为预构造，Wizard-of-Oz）</span></h3>
+      <div id="q-dsl" class="dsl dim">等待 Agent 发出查询 …</div>
+      <div id="q-result"></div>
+      <div id="cy-mini"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= Tab 3：展望（第四幕） ================= -->
+<main id="tab-outlook" class="tab">
+  <div class="outlook">
+    <h2>从 demo 到研究计划（RP.md）</h2>
+    <div class="cards">
+      <div class="card"><b>命题一 · 机制</b><p>向失效案例注入相关演进/轨迹信息可翻转失败，注入无关历史则不能。<br><span class="dim">→ WP1 翻转实验（本 demo 第三幕即其单例示意）</span></p></div>
+      <div class="card"><b>命题二 · 增益</b><p>token 预算对齐下，Z+X+Y 稳定优于最强 Z-only 检索基线。<br><span class="dim">→ WP2 逐轴消融（本 demo 的图构建管线是其雏形）</span></p></div>
+      <div class="card"><b>命题三 · 粒度甜点</b><p>commit 粒度与 Agent 表现呈倒 U 形，存在跨模型稳定的最优区间。<br><span class="dim">→ WP1 粒度重放（时间线上"里程碑 vs 秒级事件"即粒度错配）</span></p></div>
+    </div>
+    <h2>诚实边界：本 demo 中什么是真实的、什么是构造的</h2>
+    <table>
+      <tr><th>成分</th><th>状态</th></tr>
+      <tr><td>玩具仓库的 git 历史（22 commits，代码全部可编译）</td><td class="real">真实（脚本化演化生成）</td></tr>
+      <tr><td>结构边（import 关系，AST 解析）与演进边（git log）</td><td class="real">真实（管线自动构建）</td></tr>
+      <tr><td>每个 commit 的开发轨迹</td><td class="mid">合成（按固定规则从变更生成，可替换为真实录制）</td></tr>
+      <tr><td>第三幕的两条任务轨迹</td><td class="mid">脚本构造（Baseline 弯路复刻了历史上 c07 的真实弯路）</td></tr>
+      <tr><td>查询 DSL 的解析与返回</td><td class="woz">Wizard-of-Oz 预置（真实引擎是 WP3 的工作）</td></tr>
+    </table>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

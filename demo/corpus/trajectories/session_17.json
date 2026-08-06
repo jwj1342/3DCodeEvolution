@@ -1,0 +1,43 @@
+{
+ "session": "session_17",
+ "commit": "3bd60e7",
+ "msg": "fix(loss): focal gamma underflow in fp16",
+ "events": [
+  {
+   "ts": 1764247710.0,
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(loss): focal gamma underflow in fp16"
+  },
+  {
+   "ts": 1764247755.0,
+   "action": "read",
+   "target": "loss.py",
+   "detail": "读取 loss.py"
+  },
+  {
+   "ts": 1764247800.0,
+   "action": "write",
+   "target": "loss.py",
+   "detail": "编辑 loss.py"
+  },
+  {
+   "ts": 1764247845.0,
+   "action": "exec",
+   "target": "loss.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764247890.0,
+   "action": "exec",
+   "target": "train.py",
+   "detail": "python train.py  # focal loss 恒为 0"
+  },
+  {
+   "ts": 1764247935.0,
+   "action": "think",
+   "target": "loss.py",
+   "detail": "(1-pt)**gamma 在 fp16 下下溢"
+  }
+ ]
+}

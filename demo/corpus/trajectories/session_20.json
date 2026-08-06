@@ -1,0 +1,43 @@
+{
+ "session": "session_20",
+ "commit": "74397b7",
+ "msg": "fix(data): val loader must not use train augmentation",
+ "events": [
+  {
+   "ts": 1764840270.0,
+   "action": "think",
+   "target": null,
+   "detail": "规划: fix(data): val loader must not use train augmentation"
+  },
+  {
+   "ts": 1764840315.0,
+   "action": "read",
+   "target": "data.py",
+   "detail": "读取 data.py"
+  },
+  {
+   "ts": 1764840360.0,
+   "action": "write",
+   "target": "data.py",
+   "detail": "编辑 data.py"
+  },
+  {
+   "ts": 1764840405.0,
+   "action": "exec",
+   "target": "data.py",
+   "detail": "python -m pytest -q  # passed"
+  },
+  {
+   "ts": 1764840450.0,
+   "action": "exec",
+   "target": "eval.py",
+   "detail": "python eval.py  # val acc 掉了 7 个点"
+  },
+  {
+   "ts": 1764840495.0,
+   "action": "think",
+   "target": "data.py",
+   "detail": "回归：val transforms 带了随机增强"
+  }
+ ]
+}
