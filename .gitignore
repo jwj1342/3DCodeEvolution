@@ -4,5 +4,8 @@ slides/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
+# 会议记录（私人讨论，不入库）
+meeting records/
+
 # 文献 PDF（体积大，可由 paper/index.csv + getPDF.py 复现）
 paper/*.pdf
