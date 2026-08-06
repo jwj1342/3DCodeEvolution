@@ -1,7 +1,7 @@
 {
   "_comment": "预构造的查询与返回（Wizard-of-Oz，见 DEMO.md §2.2）。commit 以 1-based 序号引用，前端经 graph.commits 解析为 sha。",
   "q1": {
-    "dsl": "Query(Target=loss.py, History=Past_BugFixes, Agent_Trace=Failed_Attempts)",
+    "dsl": "Query(Target=loss.py, History=Past_5_BugFixes, Agent_Trace=Failed_Attempts)",
     "target": "file:loss.py",
     "history": [
       { "idx": 6,  "role": "引入",     "summary": "add label smoothing：log_softmax 无保护，fp16 下产生 -inf" },

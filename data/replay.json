@@ -204,7 +204,7 @@
    "t": 16,
    "action": "query",
    "target": "loss.py",
-   "detail": "Query(Target=loss.py, History=Past_BugFixes, Agent_Trace=Failed_Attempts)",
+   "detail": "Query(Target=loss.py, History=Past_5_BugFixes, Agent_Trace=Failed_Attempts)",
    "tokens": 650,
    "query_id": "q1"
   },
@@ -253,7 +253,7 @@
    "t": 160,
    "action": "done",
    "target": null,
-   "detail": "成功：一条查询替代十次读文件，改对了分支",
+   "detail": "成功：一条查询替代对侧十余次读文件与 grep，改对了分支",
    "tokens": 0
   }
  ]
